@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Analyzer Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>Email Analyzer</h2>
+                <p>Intelligent Inbox Search</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Gmail Address</label>
+                <input type="email" id="email" placeholder="example@gmail.com">
+                
+                <label for="password">App Password</label>
+                <input type="password" id="password" placeholder="••••••••••••••••">
+                
+                <label for="keyword">Search Keyword</label>
+                <input type="text" id="keyword" placeholder="e.g., 'invoice'">
+
+                <label for="limit">Fetch Limit</label>
+                <select id="limit" class="custom-select">
+                    <option value="10">Latest 10</option>
+                    <option value="20">Latest 20</option>
+                    <option value="50">Latest 50</option>
+                    <option value="0">All Mails (Slow)</option>
+                </select>
+
+                <button class="primary-btn" onclick="searchEmails()">
+                    <span class="btn-text">Search Inbox</span>
+                    <div class="spinner search-spinner" style="display: none;"></div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Statistics Bar (Hidden initially) -->
+            <div id="stats-bar" class="stats-bar glass-panel" style="display: none;">
+                <div class="stat-box">
+                    <span class="stat-label">Total Matches</span>
+                    <span id="total-matches" class="stat-value">0</span>
+                </div>
+                <div class="stat-box sender-analytics">
+                    <span class="stat-label">Top Senders</span>
+                    <ul id="top-senders-list" class="sender-list">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading-state" style="display: none;">
+                <div class="spinner large-spinner"></div>
+                <p>Scanning inbox...</p>
+            </div>
+            
+            <!-- Email Feed -->
+            <div id="results" class="feed-container">
+                <div class="empty-state">
+                    <div class="empty-icon">📧</div>
+                    <p>Enter your credentials and a keyword to start searching.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
